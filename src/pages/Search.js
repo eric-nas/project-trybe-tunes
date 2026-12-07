@@ -71,19 +71,25 @@ class Search extends React.Component {
   };
 
   renderAlbum = (result) => (
-    <div className="albuns" key={ result.collectionId }>
+    <div className="album-card" key={ result.collectionId }>
       <img
+        className="album-cover"
         src={ result.artworkUrl100 }
         alt={ result.collectionName }
       />
-      <p>{ result.collectionName }</p>
-      <h3>{ result.artistName }</h3>
-      <Link
-        to={ `/album/${result.collectionId}` }
-        data-testid={ `link-to-album-${result.collectionId}` }
-      >
-        Ver álbum
-      </Link>
+
+      <div className="album-info">
+        <h3>{ result.collectionName }</h3>
+        <p>{ result.artistName }</p>
+
+        <Link
+          className="album-link"
+          to={ `/album/${result.collectionId}` }
+          data-testid={ `link-to-album-${result.collectionId}` }
+        >
+          Ver álbum
+        </Link>
+      </div>
     </div>
   );
 

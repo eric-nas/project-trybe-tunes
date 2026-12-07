@@ -59,13 +59,20 @@ class MusicCard extends React.Component {
     }
     return (
       <div className="music-card">
-        {musics.map((music, index) => (music.trackName ? (
-          <div key={ index }>
-            <p className="music-card-name">
-              {music.trackName}
-              {' '}
-            </p>
-            <p>
+        {musics
+          .filter((music) => music.trackName)
+          .map((music, index) => (music.trackName ? (
+            <div className="music-track" key={ music.trackId || index }>
+              <span className="track-number">
+                { index + 1 }
+              </span>
+
+              <div className="track-info">
+                <p className="music-card-name">
+                  { music.trackName }
+                </p>
+              </div>
+
               <audio
                 className="audio"
                 data-testid="audio-component"
@@ -73,26 +80,31 @@ class MusicCard extends React.Component {
                 controls
               >
                 <track kind="captions" />
-                O seu navegador não suporta o elemento
-                {' '}
-                {' '}
-                <code>audio</code>
-                .
+                O seu navegador não suporta o elemento audio.
               </audio>
-              <input
-                className="checkbox"
-                id={ music.trackId }
-                onChange={ (event) => this.checkedFavorite(event, music) }
-                data-testid={ `checkbox-music-${music.trackId}` }
-                type="checkbox"
-                name={ index }
-                checked={ favoriteMusic.some((item) => item.trackId === music.trackId)
-                  ? true : check[index] }
-              />
-              <label className="heart-checkbox" htmlFor={ music.trackId }> </label>
-              {' '}
-            </p>
-          </div>) : <p key={ index } />))}
+
+              <div className="track-favorite">
+                <input
+                  className="checkbox"
+                  id={ `music-${music.trackId}` }
+                  onChange={ (event) => this.checkedFavorite(event, music) }
+                  data-testid={ `checkbox-music-${music.trackId}` }
+                  type="checkbox"
+                  name={ index }
+                  checked={ favoriteMusic.some(
+                    (item) => item.trackId === music.trackId,
+                  ) ? true : check[index] }
+                />
+
+                <label
+                  className="heart-checkbox"
+                  htmlFor={ `music-${music.trackId}` }
+                >
+                  <span className="sr-only">Favoritar música</span>
+                </label>
+              </div>
+            </div>
+          ) : null))}
       </div>
     );
   }
