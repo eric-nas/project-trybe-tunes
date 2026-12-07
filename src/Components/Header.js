@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom/cjs/react-router-dom.min';
 import { getUser } from '../services/userAPI';
+
 import foneImage from '../images/fone.png';
 import lupa from '../images/lupa.png';
 import favorite from '../images/Favoritos.png';
@@ -15,6 +16,7 @@ class Header extends React.Component {
 
   async componentDidMount() {
     const user = await getUser();
+
     this.setState({
       login: false,
       users: user.name,
@@ -24,35 +26,66 @@ class Header extends React.Component {
 
   render() {
     const { login, users, userImage } = this.state;
+
     return (
-      <header data-testid="header-component" className="Header">
-        <img className="fone-icon" src={ foneImage } alt="foneImage" />
-        <div className="header-search-button">
-          <img className="lupa" src={ lupa } alt="lupa" />
+      <header
+        data-testid="header-component"
+        className="Header"
+      >
+        <div className="sidebar-brand">
+          <img src={ foneImage } alt="Trybe Tunes" />
+          <h2>
+            Trybe
+            <span>Tunes</span>
+          </h2>
+        </div>
+
+        <nav className="sidebar-nav">
           <Link
             to="/search"
             data-testid="link-to-search"
+            className="sidebar-link"
           >
-            Search
+            <img src={ lupa } alt="" />
+            <span>Buscar músicas</span>
           </Link>
-        </div>
-        <div className="header-favorite-button">
-          <img className="star" src={ favorite } alt="star" />
-          <Link to="/favorites" data-testid="link-to-favorites">Favorites</Link>
-        </div>
-        <div className="header-profile-button">
-          <img className="profile" src={ profile } alt="profile" />
-          <Link to="/profile" data-testid="link-to-profile">Profile</Link>
-        </div>
-        <div>
-          {login
-            ? <div className="spinner-header" />
-            : (
-              <div className="user-container">
-                <img src={ userImage } className="user-img" alt="userimage" />
+
+          <Link
+            to="/favorites"
+            data-testid="link-to-favorites"
+            className="sidebar-link"
+          >
+            <img src={ favorite } alt="" />
+            <span>Favoritos</span>
+          </Link>
+
+          <Link
+            to="/profile"
+            data-testid="link-to-profile"
+            className="sidebar-link"
+          >
+            <img src={ profile } alt="" />
+            <span>Perfil</span>
+          </Link>
+        </nav>
+
+        <div className="sidebar-user">
+          {login ? (
+            <div className="spinner-header" />
+          ) : (
+            <div className="user-container">
+              <img
+                src={ userImage }
+                className="user-img"
+                alt="Foto do usuário"
+              />
+
+              <div>
                 <p data-testid="header-user-name">{users}</p>
+                <span>Sua conta</span>
               </div>
-            )}
+            </div>
+          )}
         </div>
       </header>
     );
