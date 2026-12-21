@@ -106,7 +106,6 @@ class Search extends React.Component {
     return (
       <div className="search-bar">
         <div className="search-input-container">
-          <span className="search-icon">⌕</span>
           <input
             className="search-input"
             type="text"
