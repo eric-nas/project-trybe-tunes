@@ -5,7 +5,6 @@ import perfilImage from '../images/perfil.png';
 
 class Login extends React.Component {
   state = {
-    inputButton: true,
     input: '',
     loggin: false,
     email: '',
@@ -13,52 +12,45 @@ class Login extends React.Component {
     description: '',
   };
 
-  componentDidUpdate(prevProps, prevState) {
-    const { input, email } = this.state;
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const validateEmail = emailRegex.test(email);
-    const value = 3;
-    if (prevState.input !== input || prevState.email !== email) {
-      if (input.length > 2 && validateEmail) {
-        this.setState({ inputButton: false });
-      } else if (input.length < value && !validateEmail) {
-        this.setState({ inputButton: true });
-      }
-    }
-  }
-
-  handlerFileInput = (event) => {
+  handleFileInput = (event) => {
     const arquivo = event.target.files[0];
+
+    if (!arquivo) return;
+
     const reader = new FileReader();
 
     reader.onload = (e) => {
-      const images = e.target.result;
       this.setState({
-        image: images,
+        image: e.target.result,
       });
     };
+
     reader.readAsDataURL(arquivo);
   };
 
-  handlerInput = (event) => {
-    console.log(this.state);
-    const { type, checked, value, name } = event.target;
-    const values = type === 'checkbox' ? checked : value;
+  handleInput = (event) => {
+    const { value, name } = event.target;
+
     this.setState({
-      [name]: values,
+      [name]: value,
     });
   };
 
-  UserName = async () => {
+  handleSubmit = async (event) => {
+    event.preventDefault();
+
     const { input, email, image, description } = this.state;
     const { history } = this.props;
-    this.setState({
-      loggin: true,
-    });
-    await createUser({ name: input,
-      email,
+
+    this.setState({ loggin: true });
+
+    await createUser({
+      name: input.trim(),
+      email: email.trim(),
       image,
-      description });
+      description,
+    });
+
     history.push('/search');
   };
 
@@ -68,57 +60,79 @@ class Login extends React.Component {
   }
 
   render() {
-    const { inputButton, loggin, input, email, image } = this.state;
+    const { loggin, input, email, image } = this.state;
+
+    const isFormInvalid = input.trim().length <= 2
+      || !this.validateEmail(email.trim());
+
     if (loggin) {
       return <div className="spinner-pages" />;
     }
-    return (
 
+    return (
       <div data-testid="page-login" className="page-login">
-        <form>
-          <label className="image">
-            <input type="file" accept="image/*" onChange={ this.handlerFileInput } />
-            <img src={ image } alt="" className="perfilimg" />
-          </label>
-          <br />
-          <label>
-            <input
-              data-testid="login-name-input"
-              type="text"
-              id="name"
-              name="input"
-              placeholder="Digite seu Nome"
-              value={ input }
-              onChange={ this.handlerInput }
-            />
-          </label>
-          {' '}
-          <br />
-          <label>
-            {' '}
-            <input
-              type="text"
-              id="email"
-              name="email"
-              placeholder="Digite seu Email"
-              value={ email }
-              onChange={ this.handlerInput }
-            />
-          </label>
-          {' '}
-          <br />
-          {' '}
-          <br />
-          <button
-            id="login-button"
-            style={ { cursor: inputButton ? 'not-allowed' : 'pointer' } }
-            onClick={ this.UserName }
-            disabled={ inputButton }
-            data-testid="login-submit-button"
-          >
-            Entrar
-          </button>
-        </form>
+        <div className="login-card">
+          <header className="login-heading">
+            <h1>TrybeTunes</h1>
+            <p>Entre para descobrir suas músicas favoritas.</p>
+          </header>
+
+          <form onSubmit={ this.handleSubmit }>
+            <div className="login-avatar-wrapper">
+              <label
+                className="login-avatar-label"
+                htmlFor="profile-image"
+              >
+                <img
+                  src={ image }
+                  alt="Pré-visualização da foto de perfil"
+                  className="perfilimg"
+                />
+                <span>Alterar foto</span>
+              </label>
+
+              <input
+                id="profile-image"
+                className="login-file-input"
+                type="file"
+                accept="image/*"
+                onChange={ this.handleFileInput }
+              />
+            </div>
+
+            <div className="login-fields">
+              <label htmlFor="name">Nome</label>
+              <input
+                data-testid="login-name-input"
+                type="text"
+                id="name"
+                name="input"
+                placeholder="Digite seu nome"
+                value={ input }
+                onChange={ this.handleInput }
+              />
+
+              <label htmlFor="email">E-mail</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Digite seu e-mail"
+                value={ email }
+                onChange={ this.handleInput }
+              />
+            </div>
+
+            <button
+              id="login-button"
+              type="submit"
+              disabled={ isFormInvalid }
+              data-testid="login-submit-button"
+            >
+              Entrar
+            </button>
+          </form>
+        </div>
       </div>
     );
   }
