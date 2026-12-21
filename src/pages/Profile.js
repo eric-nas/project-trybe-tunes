@@ -12,9 +12,7 @@ class Profile extends React.Component {
   };
 
   async componentDidMount() {
-    this.setState({
-      load: true,
-    });
+    this.setState({ load: true });
     const result = await getUser();
     this.setState({
       load: false,
@@ -26,25 +24,44 @@ class Profile extends React.Component {
 
   render() {
     const { load, name, email, image } = this.state;
+
     if (load) {
       return <div className="spinner-pages" />;
     }
+
     return (
       <div data-testid="page-profile">
         <Header />
-        <div className="profile-info">
-          <img
-            className="profile-img"
-            data-testid="profile-image"
-            src={ image }
-            alt="usuario"
-          />
-          <p className="name">NOME:</p>
-          <p>{name}</p>
-          <p className="email">E-MAIL:</p>
-          <p>{email}</p>
-          <Link className="profile-edit" to="/profile/edit">Editar perfil</Link>
-        </div>
+        <main className="profile-page">
+          <div className="profile-info">
+            <div className="profile-heading">
+              <span className="profile-label">MINHA CONTA</span>
+              <h1>Meu perfil</h1>
+              <p>Suas informações pessoais</p>
+            </div>
+
+            <img
+              className="profile-img"
+              data-testid="profile-image"
+              src={ image }
+              alt="Foto do usuário"
+            />
+
+            <div className="profile-field">
+              <span>Nome</span>
+              <p>{name}</p>
+            </div>
+
+            <div className="profile-field">
+              <span>E-mail</span>
+              <p>{email}</p>
+            </div>
+
+            <Link className="profile-edit" to="/profile/edit">
+              Editar perfil
+            </Link>
+          </div>
+        </main>
       </div>
     );
   }
