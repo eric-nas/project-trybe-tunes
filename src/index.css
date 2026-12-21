@@ -380,16 +380,9 @@ a {
 }
 
 .result-search {
-  margin-top: 7%;
-  margin-left: 45%;
-  margin-bottom: 6%;
-}
-
-.album-container {
-  margin-left: 20%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  width: 100%;
+  margin: 40px 0 32px;
+  text-align: center;
 }
 
 .albuns {
@@ -495,22 +488,26 @@ display: none;
 }
 
 .heart-checkbox {
-  margin-left: 15px;
-  margin-bottom: 12px;
   display: inline-block;
   width: 30px;
   height: 30px;
+  margin: 0;
   background: url('./images/Favoritos.png') no-repeat center center;
-  background-size: cover;
+  background-size: contain;
   cursor: pointer;
   transition: background 0.3s ease;
+  filter: brightness(0) invert(1);
+  opacity: 0.75;
 }
 
 .checkbox:checked + .heart-checkbox {
   background: url('./images/estrela.png') no-repeat center center;
-  background-size: cover;
+  background-size: contain;
   width: 30px;
   height: 30px;
+  filter: brightness(0) saturate(100%) invert(39%) sepia(72%)
+    saturate(1800%) hue-rotate(235deg) brightness(100%);
+  opacity: 1;
 }
 
 .profile-page {
@@ -619,25 +616,135 @@ display: none;
   transform: translateY(-2px);
 }
 
-.profile-edit-form {
-  margin-left: 45%;
-  position: absolute;
-  margin-top: 15%;
+.profile-edit-page {
   display: flex;
-  align-items: center;
-  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
 }
 
-.form-edit-img {
-  width: 60px;
-  height: 60px;
+.profile-edit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 35px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.profile-edit-heading {
+  width: 100%;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.profile-edit-heading span {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.profile-edit-heading h1 {
+  margin: 10px 0;
+  color: var(--text-primary);
+  font-size: 30px;
+}
+
+.profile-edit-heading p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
 }
 
 .profile-edit-image {
-  margin-right: 40%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 30px;
   cursor: pointer;
+  color: var(--text-secondary);
+  font-size: 13px;
+  transition: color 0.2s ease;
 }
 
+.profile-edit-image:hover {
+  color: var(--primary);
+}
+
+.profile-edit-avatar-img {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  transition: transform 0.2s ease;
+}
+
+.profile-edit-image:hover .profile-edit-avatar-img {
+  transform: scale(1.05);
+}
+
+.profile-edit-fields {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+.profile-edit-fields label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.profile-edit-fields input {
+  width: 100%;
+  height: 46px;
+  padding: 0 15px;
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  text-align: left;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.profile-edit-fields input:focus {
+  outline: none;
+  border: 1px solid var(--primary) !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+.profile-edit-card button {
+  width: 100%;
+  height: 46px;
+  margin-top: 15px;
+  color: white;
+  background: var(--primary);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.profile-edit-card button:hover:not(:disabled) {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+.profile-edit-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 /* SIDEBAR - NAVEGAÇÃO PRINCIPAL */
 
@@ -773,6 +880,7 @@ display: none;
   gap: 24px;
   width: 100%;
   max-width: 1100px;
+  margin-left: 0;
 }
 
 .album-card {

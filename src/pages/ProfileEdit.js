@@ -64,10 +64,12 @@ class ProfileEdit extends React.Component {
     this.setState({
       load: true,
     });
-    await updateUser({ name,
+    await updateUser({
+      name,
       email,
       image,
-      description });
+      description,
+    });
     history.push('/profile');
   };
 
@@ -84,45 +86,66 @@ class ProfileEdit extends React.Component {
     return (
       <div data-testid="page-profile-edit">
         <Header />
-        <form className="profile-edit-form">
-          <label className="profile-edit-image">
-            <input type="file" accept="image/*" onChange={ this.handlerFileInput } />
-            <img src={ image } alt="" className="perfilimg" />
-          </label>
-          <label>
-            <p className="name">NOME:</p>
-            <input
-              type="text"
-              data-testid="edit-input-name"
-              value={ name }
-              name="name"
-              onChange={ this.hanlderChange }
-            />
-          </label>
-          <br />
-          <label>
-            <p className="email">E-MAIL:</p>
-            <input
-              type="text"
-              data-testid="edit-input-email"
-              value={ email }
-              name="email"
-              onChange={ this.hanlderChange }
-            />
-          </label>
-          {' '}
-          <br />
-          {' '}
-          <br />
-          <button
-            data-testid="edit-button-save"
-            onClick={ this.UserName }
-            disabled={ button }
-          >
-            Salvar
-          </button>
+        <main className="profile-edit-page">
+          <div className="profile-edit-card">
+            <div className="profile-edit-heading">
+              <span>MINHA CONTA</span>
+              <h1>Editar perfil</h1>
+              <p>Atualize suas informações pessoais</p>
+            </div>
 
-        </form>
+            <label
+              className="profile-edit-image"
+              htmlFor="edit-profile-image"
+            >
+              <img
+                src={ image }
+                alt="Foto do usuário"
+                className="profile-edit-avatar-img"
+              />
+              <span>Alterar foto</span>
+            </label>
+
+            <input
+              id="edit-profile-image"
+              className="profile-edit-file-input"
+              type="file"
+              accept="image/*"
+              onChange={ this.handlerFileInput }
+            />
+
+            <div className="profile-edit-fields">
+              <label htmlFor="edit-name">Nome</label>
+              <input
+                type="text"
+                id="edit-name"
+                data-testid="edit-input-name"
+                value={ name }
+                name="name"
+                onChange={ this.hanlderChange }
+              />
+
+              <label htmlFor="edit-email">E-mail</label>
+              <input
+                type="email"
+                id="edit-email"
+                data-testid="edit-input-email"
+                value={ email }
+                name="email"
+                onChange={ this.hanlderChange }
+              />
+            </div>
+
+            <button
+              type="button"
+              data-testid="edit-button-save"
+              onClick={ this.UserName }
+              disabled={ button }
+            >
+              Salvar alterações
+            </button>
+          </div>
+        </main>
       </div>
     );
   }
